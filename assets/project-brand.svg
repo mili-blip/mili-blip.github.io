@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 430">
+<rect width="700" height="430" fill="#e8d8bd"/>
+<g transform="rotate(-9 350 215)">
+<rect x="80" y="65" width="540" height="300" rx="12" fill="#f8f1e5"/>
+<rect x="110" y="95" width="150" height="230" fill="#173e61"/>
+<rect x="275" y="95" width="150" height="230" fill="#e86218"/>
+<rect x="440" y="95" width="150" height="230" fill="#f2ad3e"/>
+<path d="M120 260c40-70 80 70 120-5s80 60 140-10 90 35 180-30" fill="none" stroke="#f8f1e5" stroke-width="8"/>
+<text x="125" y="145" font-family="Arial" font-size="31" fill="#f8f1e5">LOUNGE</text>
+<text x="290" y="290" font-family="Arial" font-size="25" fill="#f8f1e5">ideas que fluyen</text>
+</g></svg>

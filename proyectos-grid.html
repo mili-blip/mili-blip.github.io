@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Proyectos — Lounge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  @font-face{
+  font-family:'Cocogoose Pro';
+  src:url('fonts/Cocogoose-Pro-Semilight-trial.ttf') format('truetype');
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Cocogoose Pro';
+  src:url('fonts/Cocogoose-Pro-Light-trial.ttf') format('truetype');
+  font-weight:300;
+  font-style:normal;
+  font-display:swap;
+}
+  :root{
+    --navy:#1f3b5c;
+    --navy-deep:#17304d;
+    --cream:#f2e9d8;
+    --cream-2:#ece0c9;
+    --tan:#d9cba9;
+    --orange:#e06a2b;
+    --maroon:#a3352f;
+    --ink:#2b2b28;
+    --paper:#f2e9d8;
+    --red:#a3352f;
+    --max:1200px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+   font-family:'Cocogoose Pro',sans-serif;
+    background:var(--cream);
+    color:var(--navy);
+  }
+  h1,h2,h3,.display{
+    font-family:'Cocogoose Pro',sans-serif;
+    color:var(--navy);
+    margin:0;
+  }
+  a{text-decoration:none;color:inherit;}
+  p{line-height:1.6;margin:0;}
+  button{font-family:inherit;}
+
+  /* ---------- NAV (idéntico al resto del sitio) ---------- */
+  .site-header{
+    min-height:76px;
+    padding:0 clamp(24px,5vw,68px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#2e4866;
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:30;
+  }
+  .logo{
+   font-family:'Cocogoose Pro',sans-serif;
+    color:var(--orange);
+    font-size:clamp(2rem,3vw,3rem);
+    font-weight:500;
+    letter-spacing:-.07em;
+  }
+  .main-nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);font-size:.70rem;font-weight:600}
+  .main-nav a{transition:opacity .2s ease}
+  .main-nav a:hover{opacity:.65}
+  .nav-cta{
+    background:var(--orange);
+    color:white!important;
+    border-radius:999px;
+    padding:13px 22px;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .menu-toggle{display:none;border:0;background:transparent;padding:6px}
+  .menu-toggle span{display:block;width:25px;height:2px;background:white;margin:5px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--cream-2);
+    overflow:hidden;
+    padding:80px clamp(24px,5vw,68px) 60px;
+  }
+  .hero-inner{max-width:640px;position:relative;z-index:2;}
+  .eyebrow{
+    color:var(--orange);
+    font-weight:800;
+    font-size:14px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    margin-bottom:12px;
+    display:block;
+  }
+  .hero h1{font-size:56px;line-height:1.02;font-weight:700;}
+  .hero p{margin-top:18px;font-size:18px;color:var(--ink);max-width:480px;}
+  .squiggle{
+    position:absolute;
+    top:-20px;
+    right:-30px;
+    height:calc(100% + 40px);
+    opacity:.9;
+    z-index:1;
+  }
+
+  /* ---------- FILTROS ---------- */
+  .filters{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:36px clamp(24px,5vw,68px) 0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .filter-btn{
+    border:1px solid var(--tan);
+    background:#fff;
+    color:var(--navy);
+    font-weight:700;
+    font-size:13px;
+    padding:9px 20px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:background .2s, color .2s, border-color .2s;
+  }
+  .filter-btn:hover{border-color:var(--orange);}
+  .filter-btn.active{
+    background:var(--orange);
+    border-color:var(--orange);
+    color:#fff;
+  }
+
+  /* ---------- GRID ---------- */
+  .grid-section{
+    padding:44px clamp(24px,5vw,68px) 100px;
+    max-width:var(--max);
+    margin:0 auto;
+  }
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:32px 28px;
+  }
+  .card{
+    display:block;
+    position:relative;
+    animation:fadeIn .35s ease both;
+  }
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .card.hidden{display:none;}
+  .card-media{
+    position:relative;
+    height:230px;
+    border-radius:16px;
+    overflow:hidden;
+    background:repeating-linear-gradient(135deg, #ffffff, #ffffff 12px, #e7dcc4 12px, #e7dcc4 24px);
+    border:2px dashed #b9a97f;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .card-media .ph-label{
+    background:rgba(255,255,255,.85);
+    padding:8px 14px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:700;
+    color:#a99872;
+  }
+  .card-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(31,59,92,0);
+    display:flex;
+    align-items:flex-end;
+    justify-content:flex-end;
+    padding:16px;
+    transition:background .25s ease;
+  }
+  .card-overlay .view-tag{
+    background:var(--orange);
+    color:#fff;
+    font-weight:800;
+    font-size:12px;
+    padding:8px 14px;
+    border-radius:16px;
+    opacity:0;
+    transform:translateY(6px);
+    transition:opacity .2s ease, transform .2s ease;
+    white-space:nowrap;
+  }
+  .card:hover .card-overlay{background:rgba(31,59,92,.35);}
+  .card:hover .card-overlay .view-tag{opacity:1;transform:translateY(0);}
+  .card:hover .card-media{border-color:var(--orange);}
+
+  .card-info{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-top:14px;
+    gap:10px;
+  }
+  .card-info h3{
+    font-size:19px;
+    font-weight:600;
+    line-height:1.25;
+  }
+  .card-cat{
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.4px;
+    color:var(--maroon);
+    white-space:nowrap;
+    padding-top:4px;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:var(--navy);
+    padding:70px clamp(24px,5vw,68px) 90px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-text h2{color:var(--cream);font-size:34px;line-height:1.15;}
+  .cta-text .eyebrow{color:#e0a86e;}
+  .cta .btn-pill{
+    background:var(--orange);
+    color:#fff;
+    font-size:15px;
+    padding:16px 30px;
+    border-radius:30px;
+    font-weight:700;
+  }
+  .cta-shape{
+    position:absolute;
+    right:0;bottom:0;
+    width:280px;height:140px;
+    background:var(--orange);
+    border-radius:280px 280px 0 0;
+    opacity:.95;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer{
+    position:relative;
+    padding:50px max(28px,calc((100vw - var(--max))/2)) 64px;
+    display:grid;
+    grid-template-columns:1.4fr repeat(3,1fr);
+    gap:44px;
+    background:var(--paper);
+    overflow:hidden;
+  }
+  .logo-footer{display:inline-block;margin-bottom:10px}
+  .footer h3{font-size:.84rem;margin:8px 0 14px}
+  .footer p,.footer a{font-size:.82rem;line-height:1.7;color:#454545}
+  .footer div:not(.footer-brand){display:flex;flex-direction:column;align-items:flex-start}
+  .footer-scribble{
+    position:absolute;width:210px;height:140px;right:-40px;bottom:-45px;
+    border:3px solid var(--red);
+    border-color:var(--red) transparent transparent transparent;
+    border-radius:50%;
+    transform:rotate(30deg)
+  }
+
+  @media (max-width:980px){
+    .projects-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width:860px){
+    .main-nav{display:none;}
+    .hero h1{font-size:40px;}
+    .footer{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .projects-grid{grid-template-columns:1fr;}
+    .card-media{height:200px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Lounge, inicio">Lounge</a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="proyectos-grid.html">proyectos</a>
+      <a href="nosotros.html">nosotros</a>
+      <a class="nav-cta" href="#contacto">trabajemos juntos</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="squiggle" width="120" height="500" viewBox="0 0 120 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30 0 C80 30, 0 70, 50 100 C90 140, 10 170, 60 200 C100 240, 20 270, 60 310 C100 350, 20 380, 60 420 C100 450, 20 480, 60 500"
+        stroke="#e06a2b" stroke-width="12" stroke-linecap="round"/>
+    </svg>
+    <div class="hero-inner">
+      <span class="eyebrow">portfolio</span>
+      <h1>Nuestros proyectos</h1>
+      <p>Trabajos hechos con la misma idea: la unión de ideas, miradas y talentos. Clickeá cualquiera para ver el detalle.</p>
+    </div>
+  </section>
+
+  <!-- FILTROS -->
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="todos">todos</button>
+    <button class="filter-btn" data-filter="branding">branding</button>
+    <button class="filter-btn" data-filter="editorial">editorial</button>
+    <button class="filter-btn" data-filter="audiovisual">audiovisual</button>
+    <button class="filter-btn" data-filter="digital">digital</button>
+  </div>
+
+  <!-- GRID -->
+  <section class="grid-section">
+    <div class="projects-grid" id="projectsGrid">
+      <!-- Las 19 cards se generan más abajo con JS para no repetir el mismo bloque a mano -->
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cta-shape"></div>
+    <div class="cta-text">
+      <span class="eyebrow">¿tenés una idea?</span>
+      <h2>Hagámosla realidad.</h2>
+    </div>
+    <a href="#contacto" class="btn-pill">escribinos</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <a class="logo logo-footer" href="index.html">Lounge</a>
+      <p>Relajá, creá y compartí</p>
+    </div>
+    <div>
+      <h3>navegá</h3>
+      <a href="index.html">inicio</a>
+      <a href="nosotros.html">nosotros</a>
+      <a href="proyectos-grid.html">proyectos</a>
+      <a href="#contacto">contacto</a>
+    </div>
+    <div>
+      <h3>seguinos</h3>
+      <a href="#">instagram</a>
+    </div>
+    <div>
+      <h3>escribinos</h3>
+      <a href="mailto:hola@somoslounge.com">hola@somoslounge.com</a>
+      <a href="tel:+541112345678">+54 11 1234 5678</a>
+    </div>
+    <span class="footer-scribble" aria-hidden="true"></span>
+  </footer>
+
+  <script>
+    // Reemplazá "titulo" y "href" por el nombre real y el archivo de cada proyecto.
+    // La categoría se usa para que funcionen los filtros de arriba.
+    const proyectos = [
+      { titulo: "Proyecto 01", categoria: "branding",    href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 02", categoria: "editorial",   href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 03", categoria: "audiovisual", href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 04", categoria: "digital",     href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 05", categoria: "branding",    href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 06", categoria: "editorial",   href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 07", categoria: "audiovisual", href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 08", categoria: "digital",     href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 09", categoria: "branding",    href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 10", categoria: "editorial",   href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 11", categoria: "audiovisual", href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 12", categoria: "digital",     href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 13", categoria: "branding",    href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 14", categoria: "editorial",   href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 15", categoria: "audiovisual", href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 16", categoria: "digital",     href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 17", categoria: "branding",    href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 18", categoria: "editorial",   href: "proyecto-lounge.html" },
+      { titulo: "Proyecto 19", categoria: "audiovisual", href: "proyecto-lounge.html" },
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+
+    grid.innerHTML = proyectos.map(p => `
+      <a class="card" href="${p.href}" data-cat="${p.categoria}">
+        <div class="card-media">
+          <div class="ph-label">imagen del proyecto</div>
+          <div class="card-overlay"><span class="view-tag">ver proyecto →</span></div>
+        </div>
+        <div class="card-info">
+          <h3>${p.titulo}</h3>
+          <span class="card-cat">${p.categoria}</span>
+        </div>
+      </a>
+    `).join('');
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.card').forEach(card => {
+          const show = filter === 'todos' || card.dataset.cat === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

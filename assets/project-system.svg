@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 430">
+<rect width="700" height="430" fill="#eadfc9"/>
+<rect x="45" y="48" width="180" height="145" fill="#173e61"/>
+<circle cx="185" cy="155" r="60" fill="#e86218"/>
+<text x="65" y="85" font-family="Arial" font-size="24" fill="#f7efdf">mirate</text>
+<text x="65" y="112" font-family="Arial" font-size="24" fill="#f7efdf">nuestro reel</text>
+<rect x="250" y="48" width="180" height="145" fill="#e86218"/>
+<text x="270" y="95" font-family="Arial" font-size="29" fill="#f7efdf">si hay café,</text>
+<text x="270" y="128" font-family="Arial" font-size="29" fill="#f7efdf">hay ideas</text>
+<rect x="455" y="48" width="200" height="145" fill="#b82b35"/>
+<path d="M475 85q18-35 36 0t36 0t36 0t36 0" fill="none" stroke="#f7efdf" stroke-width="7"/>
+<rect x="45" y="220" width="280" height="160" fill="#e86218"/>
+<text x="72" y="285" font-family="Arial" font-size="35" fill="#f7efdf">relajá</text>
+<text x="72" y="324" font-family="Arial" font-size="35" fill="#f7efdf">pensá</text>
+<text x="72" y="363" font-family="Arial" font-size="35" fill="#f7efdf">compartí</text>
+<rect x="350" y="220" width="305" height="160" fill="#f7efdf"/>
+<path d="M370 335c60-105 100 85 165-20s70 20 100-40" fill="none" stroke="#173e61" stroke-width="7"/>
+</svg>

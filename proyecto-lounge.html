@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Proyecto — Lounge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @font-face{
+  font-family:'Cocogoose Pro';
+  src:url('fonts/Cocogoose-Pro-Semilight-trial.ttf') format('truetype');
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Cocogoose Pro';
+  src:url('fonts/Cocogoose-Pro-Light-trial.ttf') format('truetype');
+  font-weight:300;
+  font-style:normal;
+  font-display:swap;
+}
+  :root{
+    --navy:#1f3b5c;
+    --navy-deep:#17304d;
+    --cream:#f2e9d8;
+    --cream-2:#ece0c9;
+    --tan:#d9cba9;
+    --orange:#e06a2b;
+    --maroon:#a3352f;
+    --ink:#2b2b28;
+    --paper:#f2e9d8;
+    --red:#a3352f;
+    --max:1200px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Nunito Sans', sans-serif;
+    background:var(--cream);
+    color:var(--navy);
+  }
+  h1,h2,h3,.display{
+    font-family:'Baloo 2', sans-serif;
+    color:var(--navy);
+    margin:0;
+  }
+  a{text-decoration:none;color:inherit;}
+  p{line-height:1.6;margin:0;}
+
+  /* ---------- NAV ---------- */
+   .site-header{
+    min-height:76px;
+    padding:0 clamp(24px,5vw,68px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#2e4866;
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:30;
+  }
+  .logo{
+   font-family:'Cocogoose Pro',sans-serif;
+    color:var(--orange);
+    font-size:clamp(2rem,3vw,3rem);
+    font-weight:500;
+    letter-spacing:-.07em;
+  }
+  .main-nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);font-size:.70rem;font-weight:600}
+  .main-nav a{transition:opacity .2s ease}
+  .main-nav a:hover{opacity:.65}
+  .nav-cta{
+    background:var(--orange);
+    color:white!important;
+    border-radius:999px;
+    padding:13px 22px;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .menu-toggle{display:none;border:0;background:transparent;padding:6px}
+  .menu-toggle span{display:block;width:25px;height:2px;background:white;margin:5px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--cream-2);
+    overflow:hidden;
+    padding:90px 48px 110px;
+  }
+  .hero-inner{
+    max-width:760px;
+    position:relative;
+    z-index:2;
+  }
+  .back-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-weight:800;
+    font-size:13px;
+    color:var(--maroon);
+    margin-bottom:26px;
+  }
+  .eyebrow{
+    color:var(--orange);
+    font-weight:800;
+    font-size:14px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+    display:block;
+  }
+  .hero h1{
+    font-size:64px;
+    line-height:1.02;
+    font-weight:700;
+  }
+  .hero .subtitle{
+    margin-top:22px;
+    font-size:19px;
+    max-width:560px;
+    color:var(--ink);
+  }
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:36px;
+  }
+  .meta-pill{
+    background:#fff;
+    border:1px solid var(--tan);
+    border-radius:20px;
+    padding:9px 18px;
+    font-size:13px;
+    font-weight:700;
+  }
+  .meta-pill span{color:var(--orange);}
+  .squiggle{
+    position:absolute;
+    top:0;
+    right:-40px;
+    height:100%;
+    opacity:.9;
+    z-index:1;
+  }
+
+  /* ---------- COVER MEDIA ---------- */
+  .cover-wrap{
+    padding:0 48px;
+    margin-top:-60px;
+    position:relative;
+    z-index:3;
+  }
+  .placeholder{
+    background:repeating-linear-gradient(135deg, #ffffff, #ffffff 12px, #e7dcc4 12px, #e7dcc4 24px);
+    border:2px dashed #b9a97f;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#8a7c58;
+    text-align:center;
+    font-weight:700;
+    font-size:14px;
+    padding:20px;
+  }
+  .placeholder .ph-label{
+    background:rgba(255,255,255,.85);
+    padding:10px 18px;
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .placeholder .ph-label small{
+    font-weight:600;
+    color:#a99872;
+    font-size:12px;
+  }
+  .cover{
+    height:480px;
+  }
+
+  /* ---------- CONTENT SECTIONS ---------- */
+  .section{
+    padding:110px 48px;
+  }
+  .section.alt{background:var(--cream-2);}
+  .grid-2{
+    max-width:1140px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+  }
+  .grid-2.reverse .text-col{order:2;}
+  .grid-2.reverse .media-col{order:1;}
+  .text-col h2{
+    font-size:36px;
+    line-height:1.15;
+    margin-bottom:18px;
+  }
+  .text-col p{
+    font-size:16px;
+    color:var(--ink);
+    max-width:460px;
+  }
+  .media-col .placeholder{
+    height:340px;
+  }
+
+  /* tag chips inside text */
+  .chip-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:22px;
+  }
+  .chip{
+    font-size:12px;
+    font-weight:800;
+    background:var(--navy);
+    color:#fff;
+    padding:6px 14px;
+    border-radius:14px;
+  }
+
+  /* ---------- ABOUT (single text block) ---------- */
+  .about-wrap{
+    max-width:720px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .about-wrap .eyebrow{text-align:center;}
+  .about-wrap p{
+    font-size:22px;
+    line-height:1.55;
+    color:var(--ink);
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    color:var(--navy);
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 56px;
+  }
+  .gallery-head .eyebrow{text-align:center;}
+  .gallery-head h2{font-size:34px;}
+  .gallery-grid{
+    max-width:1140px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    grid-template-rows:auto auto;
+    gap:24px;
+  }
+  .gallery-grid .g1{grid-column:1; grid-row:1/3; height:100%;}
+  .gallery-grid .g1 .placeholder{height:100%;min-height:460px;}
+  .gallery-grid .g2, .gallery-grid .g3{height:218px;}
+  .gallery-grid .g4{grid-column:2/4; height:218px;}
+  .gallery-grid .g4 .placeholder::after{content:'';}
+
+  /* video badge look */
+  .video-ph .ph-label{position:relative;}
+  .video-ph .ph-label::before{
+    content:'▶';
+    display:block;
+    font-size:22px;
+    color:var(--orange);
+  }
+
+  /* ---------- NEXT PROJECT CTA ---------- */
+  .cta{
+    background:var(--navy);
+    padding:70px 48px 90px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-text h2{
+    color:var(--cream);
+    font-size:34px;
+    line-height:1.15;
+  }
+  .cta .btn-pill{
+    font-size:15px;
+    padding:16px 30px;
+  }
+  .cta-shape{
+    position:absolute;
+    right:0;bottom:0;
+    width:280px;height:140px;
+    background:var(--orange);
+    border-radius:280px 280px 0 0;
+    opacity:.95;
+  }
+
+  /* ---------- FOOTER ---------- */
+ .footer{
+  position:relative;
+  padding:50px max(28px,calc((100vw - var(--max))/2)) 64px;
+  display:grid;
+  grid-template-columns:1.4fr repeat(3,1fr);
+  gap:44px;
+  background:var(--paper);
+  overflow:hidden;
+}
+.logo-footer{
+  display:inline-block;
+  margin-bottom:10px
+}
+.footer h3{
+  font-size:.84rem;
+  margin:8px 0 14px}
+.footer p,.footer a{
+  font-size:.82rem;
+  line-height:1.7;
+  color:#454545}
+.footer div:not(.footer-brand){
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start}
+.footer-scribble{
+  position:absolute;width:210px;height:140px;right:-40px;bottom:-45px;
+  border:3px solid var(--red);
+  border-color:var(--red) transparent transparent transparent;
+  border-radius:50%;
+  transform:rotate(30deg)}
+
+  @media (max-width:860px){
+    .main-nav{display:none;}
+    .hero h1{font-size:42px;}
+    .grid-2, .grid-2.reverse{grid-template-columns:1fr;}
+    .grid-2.reverse .text-col, .grid-2.reverse .media-col{order:0;}
+    .gallery-grid{grid-template-columns:1fr;}
+    .gallery-grid .g1{grid-row:auto;}
+    .gallery-grid .g1 .placeholder{min-height:260px;}
+    .gallery-grid .g4{grid-column:1;}
+    .footer{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+   <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Lounge, inicio">Lounge</a>
+
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="proyectos-grid.html">proyectos</a>
+      <a href="nosotros.html">nosotros</a>
+      <a class="nav-cta" href="contacto.html">trabajemos juntos</a>
+    </nav>
+  </header>
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="squiggle" width="140" height="600" viewBox="0 0 140 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0 C90 40, 0 80, 50 120 C100 160, 10 200, 60 240 C110 280, 20 320, 70 360 C120 400, 30 440, 80 480 C130 520, 40 560, 90 600"
+        stroke="#e06a2b" stroke-width="14" stroke-linecap="round"/>
+    </svg>
+    <div class="hero-inner">
+      <a href="#" class="back-link">← volver a proyectos</a>
+      <span class="eyebrow">proyecto — diseño multimedial</span>
+      <h1>Nombre del<br>proyecto</h1>
+      <p class="subtitle">Acá va una línea que resuma en pocas palabras de qué se trata el proyecto y a quién está dirigido — el gancho antes de entrar en detalle.</p>
+      <div class="meta-row">
+        <div class="meta-pill"><span>Tipo · </span>Trabajo final / Cátedra</div>
+        <div class="meta-pill"><span>Año · </span>2026</div>
+        <div class="meta-pill"><span>Rol · </span>Dirección de arte y diseño</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COVER MEDIA -->
+  <div class="cover-wrap">
+    <div class="placeholder cover">
+      <div class="ph-label">
+        <span>imagen o video de portada</span>
+        <small>ideal: horizontal, 1600×900 o video corto en loop</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOBRE EL PROYECTO -->
+  <section class="section">
+    <div class="about-wrap">
+      <span class="eyebrow">sobre el proyecto</span>
+      <p>Contá acá, en un párrafo, de qué se trata el proyecto: el problema, la idea y la solución. Con esto alcanza — el resto lo cuentan las imágenes.</p>
+    </div>
+  </section>
+
+  <!-- GALERÍA RESULTADO -->
+  <section class="section alt">
+    <div class="gallery-head">
+      <span class="eyebrow">el resultado</span>
+      <h2>Así quedó terminado.</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="g1">
+        <div class="placeholder">
+          <div class="ph-label"><span>imagen principal</span><small>vertical o cuadrada</small></div>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="placeholder">
+          <div class="ph-label"><span>detalle 1</span></div>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="placeholder">
+          <div class="ph-label"><span>detalle 2</span></div>
+        </div>
+      </div>
+      <div class="g4">
+        <div class="placeholder video-ph">
+          <div class="ph-label"><span>video final</span><small>demo, spot o mockup animado</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SIGUIENTE PROYECTO -->
+  <section class="cta">
+    <div class="cta-shape"></div>
+    <div class="cta-text">
+      <span class="eyebrow" style="color:#e0a86e;">seguí explorando</span>
+      <h2>Mirá nuestros<br>proyectos</h2>
+    </div>
+    <a href="#" class="btn-pill">siguiente proyecto →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <a class="logo logo-footer" href="#inicio">Lounge</a>
+      <p>Relajá, creá y compartí</p>
+    </div>
+
+    <div>
+      <h3>navegá</h3>
+      <a href="index.html">inicio</a>
+      <a href="nosotros.html">nosotros</a>
+      <a href="proyectos-grid.html">proyectos</a>
+      <a href="contacto.html">contacto</a>
+    </div>
+
+    <div>
+      <h3>seguinos</h3>
+      <a href="#">instagram</a>
+    </div>
+
+    <div>
+      <h3>escribinos</h3>
+      <a href="mailto:hola@somoslounge.com">hola@somoslounge.com</a>
+      <a href="tel:+541112345678">+54 11 1234 5678</a>
+    </div>
+    <span class="footer-scribble" aria-hidden="true"></span>
+  </footer>
+
+</body>
+</html>
