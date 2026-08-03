@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sobre nosotros | Lounge</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cta-idea.css">
 </head>
 
 <header class="site-header">
-    <a class="logo" href="index.html" aria-label="Lounge, inicio">Lounge</a>
+    <a class="logo" href="index.html" aria-label="Lounge, inicio">
+      <img src="assets/logo.svg" alt="Lounge" width="190" height="47" style="display:block;width:clamp(145px,15vw,190px);height:auto">
+    </a>
 
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -30,7 +33,7 @@
       <h2>Somos Lounge</h2>
       <p>Un grupo de personas que generan proyectos<br>basados en la calidez de lo colaborativo.</p>
     </div>
-    <div class="pattern" aria-hidden="true"><img src="assets/pattern@2x.png" alt=""></div>
+    <div class="pattern" aria-hidden="true"><img src="assets/pattern@2x.webp" alt=""></div>
   </section>
 
   <section class="section manifesto">
@@ -55,7 +58,7 @@
     </div>
     <div class="team-grid">
       <article class="member">
-        <div class="portrait"><img src="assets/agus@2x.png" alt=""></div>
+        <div class="portrait"><img src="assets/agus@2x.webp" alt=""></div>
         <div class="member-info"><h3>Agus</h3><p>Diseño y contenido</p></div>
       </article>
       <article class="member">
@@ -70,28 +73,30 @@
       <p class="eyebrow">Universo Lounge</p>
       <h2>Nuestra identidad</h2>
       <p>Explorá nuestra identidad visual, los colores,<br>la tipografía y los recursos que le dan forma<br>a Lounge.</p>
-      <a class="button" href="assets/brandbook.pdf" target="_blank">Ver brandbook</a>
+      <a class="button" href="https://canva.link/5ncpm8nazb4wqzr" target="_blank">Ver brandbook</a>
     </div>
-    <a class="cover" href="assets/brandbook.pdf" target="_blank" aria-label="Abrir brandbook">
+    <a class="cover" href="https://canva.link/5ncpm8nazb4wqzr" target="_blank" aria-label="Abrir brandbook">
       <div class="book">
         <strong>LOUNGE</strong>
         <small>BRANDBOOK</small>
       </div>
     </a>
   </section>
-  <section class="contact-banner" id="contacto">
-      <div class="cta-shape"></div>
-      <div>
-        <h2>¿tenés una idea?<br><strong>hagámosla realidad.</strong></h2>
-        <a class="button button-small" href="mailto:hola@somoslounge.com">escribinos</a>
-      </div>
-      <div class="contact-circle" aria-hidden="true"></div>
-    </section>
+  
+   <!-- CTA -->
+  <section class="cta cta-idea">
+    <div class="cta-shape"></div>
+    <div class="cta-text">
+      <span class="eyebrow">¿tenés una idea?</span>
+      <h2>Hagámosla realidad.</h2>
+    </div>
+    <a href="contacto.html" class="btn-pill">escribinos</a>
+  </section>
 </main>
 
 <footer class="footer">
     <div class="footer-brand">
-      <a class="logo logo-footer" href="#inicio">Lounge</a>
+      <a class="logo logo-footer" href="index.html">Lounge</a>
       <p>Relajá, creá y compartí</p>
     </div>
 
@@ -105,13 +110,13 @@
 
     <div>
       <h3>seguinos</h3>
-      <a href="#">instagram</a>
+      <a href="https://www.instagram.com/agencialounge.dv/" target="_blank" rel="noopener noreferrer">instagram</a>
     </div>
 
     <div>
       <h3>escribinos</h3>
-      <a href="mailto:hola@somoslounge.com">hola@somoslounge.com</a>
-      <a href="tel:+541112345678">+54 11 1234 5678</a>
+      <a href="mailto:agencia.dmm6b@gmail.com">agencia.dmm<span class="numtel">6</span>b@gmail.com</a>
+      <a href="tel:+541136517277" class="numtel">11 36517277</a>
     </div>
     <span class="footer-scribble" aria-hidden="true"></span>
   </footer>
